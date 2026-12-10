@@ -33,22 +33,31 @@ const plugin: JupyterFrontEndPlugin<void> = {
       className: 'jp-RunningSessions-shutdownAll',
       execute: async () => {
         const unsaved = unsavedDocuments(app);
+        const result = await showDialog({
+          title: 'Shut down Analysis Facility session',
+          body:
+            unsaved.length > 0
+              ? unsavedList(unsaved)
+              : 'Warning: unsaved data will be lost!',
+          buttons:
+            unsaved.length > 0
+              ? [
+                  Dialog.cancelButton(),
+                  Dialog.warnButton({
+                    label: 'Discard and Shut Down',
+                    actions: ['discard']
+                  }),
+                  Dialog.okButton({ label: 'Save and Shut Down' })
+                ]
+              : [
+                  Dialog.cancelButton(),
+                  Dialog.warnButton({ label: 'Shut Down' })
+                ]
+        });
+        if (!result.button.accept) {
+          return;
+        }
         if (unsaved.length > 0) {
-          const result = await showDialog({
-            title: 'Shut down Analysis Facility session',
-            body: unsavedList(unsaved),
-            buttons: [
-              Dialog.cancelButton(),
-              Dialog.warnButton({
-                label: 'Discard and Shut Down',
-                actions: ['discard']
-              }),
-              Dialog.okButton({ label: 'Save and Shut Down' })
-            ]
-          });
-          if (!result.button.accept) {
-            return;
-          }
           if (result.button.actions.includes('discard')) {
             // Clean models release the browser's "Leave site?" prompt.
             unsaved.forEach(({ model }) => (model.dirty = false));
