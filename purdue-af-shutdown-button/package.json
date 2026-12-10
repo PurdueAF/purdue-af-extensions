@@ -1,6 +1,6 @@
 {
     "name": "purdue-af-shutdown-button",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Adds a shutdown button to JupyterLab top-bar.",
     "keywords": [
         "jupyter",
@@ -51,7 +51,12 @@
         "watch:labextension": "jupyter labextension watch ."
     },
     "dependencies": {
-        "@jupyterlab/application": "^4.0.0"
+        "@jupyterlab/application": "^4.0.0",
+        "@jupyterlab/apputils": "^4.0.0",
+        "@jupyterlab/coreutils": "^6.0.0",
+        "@jupyterlab/docregistry": "^4.0.0",
+        "@jupyterlab/services": "^7.0.0",
+        "@lumino/widgets": "^2.0.0"
     },
     "devDependencies": {
         "@jupyterlab/builder": "^4.0.0",
