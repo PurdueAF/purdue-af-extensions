@@ -2,6 +2,24 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.3.0
+
+Shut Down stops the session after one confirmation, with no error dialogs
+after it.
+
+The Hub deletes the pod before it answers the stop request, so the proxy
+answered the button's request with a 503 even when the stop worked. The
+button reported "Could not stop the session", and the Lab page, left open on
+a stopped server, raised further errors from extensions still polling it.
+
+- A 503 from the proxy, a 424 from the Hub or a dropped connection counts as
+  a stop under way. Only an answer from the server extension itself is
+  reported as a failure.
+- After the stop, the page goes to the Hub home page instead of opening a
+  dialog.
+- When documents have unsaved changes, the confirmation lists them and offers
+  to save or discard them before stopping.
+
 ## 0.2.0
 
 The button now asks JupyterHub to stop the session, instead of shutting the
@@ -23,4 +41,4 @@ got a 503 and a session that could not be used and never went away.
 
 Requires the Hub to grant `delete:servers!server` to the `server` role.
 
-<!-- <END NEW CHANGELOG ENTRY> -->
+
